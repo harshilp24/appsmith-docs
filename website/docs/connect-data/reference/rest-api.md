@@ -20,7 +20,7 @@ The following section is a reference guide that provides a description of the pa
 
 #### URL
 
-<dd>Sets the endpoint to query.</dd>
+<dd>Sets the endpoint to query. For example, to list a customer's orders, use `GET /v1/customers/{id}/orders` with query parameters `limit`, `cursor`, and `status` (`pending`, `paid`, `shipped`, `cancelled`).</dd>
 
 #### Headers
 

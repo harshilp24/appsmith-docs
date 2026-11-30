@@ -416,6 +416,7 @@ const sidebars = {
               ],
             },
             'connect-data/reference/query-settings',
+            'connect-data/reference/shopfront-api',
           ],
         }, //Reference End
         {

@@ -135,6 +135,25 @@ Be sure to turn off **JSON Smart Substitution** for this query in the [query set
 
 <dd><em>Click the button in this tab to turn this query into a new Authenticated API datasource where you can configure Authentication for your requests.</em></dd>
 
+## Shopfront API Endpoints
+
+The shopfront API provides custom endpoints for product management, such as restocking products.
+
+#### `POST /v1/products/{id}/restock`
+
+Adds stock to a product.
+
+- **Method:** `POST`
+- **URL:** `/v1/products/{id}/restock`
+- **Parameters:** `id` (path, required, string)
+- **Request Body:** Required JSON object containing:
+  - `quantity`: Integer, units to add (at least 1).
+  - `reason`: Optional string (`delivery`, `return`, `correction`).
+- **Responses:**
+  - `200`: Returns the product with its new `stock`.
+  - `404`: Returns `not_found` when the product does not exist.
+  - `422`: Returns `invalid_quantity` when `quantity` is missing or below 1.
+
 ## Troubleshooting
 
 If you're experiencing difficulties, you can refer to to the [Datasource troubleshooting guide](/help-and-support/troubleshooting-guide/action-errors/datasource-errors), or contact the support team using the chat widget at the bottom right of this page.
